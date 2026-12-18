@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keoni World Interactive Contractor Calculator Hub</title>
+<meta name="description" content="Free contractor calculators from KeoniWorld, Government Contracts Business Growth Specialist and Coach: Prevailing Wage Burden Estimator, Bid Go / No-Go Scorecard, and Single-Job Margin Reality Check.">
+<style>
+/* Keoni World Interactive Contractor Calculator Hub — self-contained, zero external dependencies */
+.kw-hub{--kw-green:#1B4332;--kw-green2:#2D6A4F;--kw-cream:#FAF7F0;--kw-gold:#C8A24B;--kw-char:#1F2933;--kw-line:#E3DCCB;--kw-red:#9B2C2C;--kw-amber:#8A5A00;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--kw-char);background:var(--kw-cream);line-height:1.5;font-size:16px;box-sizing:border-box;max-width:1180px;margin:0 auto;padding:0 0 8px;border-radius:14px;overflow:hidden}
+.kw-hub *,.kw-hub *::before,.kw-hub *::after{box-sizing:border-box}
+body.kw-page{margin:0;background:#EFEADF}
+.kw-hub a{color:var(--kw-green);font-weight:600}
+.kw-hero{background:var(--kw-green);color:var(--kw-cream);padding:28px 24px 24px;border-bottom:5px solid var(--kw-gold)}
+.kw-brand{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--kw-gold);font-weight:700}
+.kw-hero h1{margin:8px 0 6px;font-size:clamp(24px,4vw,38px);line-height:1.15;color:#fff;font-weight:800}
+.kw-hero p{margin:6px 0 0;max-width:820px;color:#EAE4D6}
+.kw-hero .kw-exp{display:inline-block;margin-top:12px;border:1px solid var(--kw-gold);color:var(--kw-gold);border-radius:999px;padding:3px 12px;font-size:13px;font-weight:700}
+.kw-tabs{display:flex;gap:8px;flex-wrap:wrap;padding:16px 20px 0}
+.kw-tab{flex:1 1 220px;cursor:pointer;border:2px solid var(--kw-green);background:#fff;color:var(--kw-green);border-radius:10px;padding:12px 14px;font-size:15px;font-weight:700;text-align:left;font-family:inherit}
+.kw-tab small{display:block;font-weight:500;color:#52606D;margin-top:2px}
+.kw-tab[aria-selected="true"]{background:var(--kw-green);color:#fff}
+.kw-tab[aria-selected="true"] small{color:#EAE4D6}
+.kw-tab:focus-visible,.kw-hub button:focus-visible,.kw-hub input:focus-visible,.kw-hub a:focus-visible{outline:3px solid var(--kw-gold);outline-offset:2px}
+.kw-panel{padding:18px 20px 6px}
+.kw-panel[hidden]{display:none}
+.kw-panel h2{margin:0 0 4px;color:var(--kw-green);font-size:clamp(20px,3vw,26px)}
+.kw-lead{margin:0 0 14px;color:#3E4C59}
+.kw-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.kw-card{background:#fff;border:1px solid var(--kw-line);border-radius:12px;padding:18px;box-shadow:0 1px 3px rgba(31,41,51,.06)}
+.kw-card h3{margin:0 0 12px;font-size:15px;text-transform:uppercase;letter-spacing:.05em;color:var(--kw-green)}
+.kw-field{margin-bottom:12px}
+.kw-field label{display:block;font-weight:600;font-size:14px;margin-bottom:4px}
+.kw-inwrap{display:flex;align-items:center;border:1px solid #CFC6B2;border-radius:8px;background:#fff;overflow:hidden}
+.kw-inwrap:focus-within{border-color:var(--kw-green);box-shadow:0 0 0 2px rgba(200,162,75,.45)}
+.kw-inwrap span{padding:0 10px;color:#616E7C;background:#F4F0E6;align-self:stretch;display:flex;align-items:center;font-size:14px}
+.kw-hub input[type=number]{flex:1;min-width:0;border:0;outline:0;padding:10px;font-size:16px;font-family:inherit;color:var(--kw-char);background:transparent}
+.kw-row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.kw-hint{font-size:12.5px;color:#616E7C;margin-top:3px}
+.kw-reset{margin-top:4px;background:transparent;border:1px solid var(--kw-green);color:var(--kw-green);border-radius:8px;padding:8px 14px;font-weight:600;cursor:pointer;font-family:inherit}
+.kw-out{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:11px 0;border-bottom:1px dashed var(--kw-line)}
+.kw-out:last-of-type{border-bottom:0}
+.kw-out .k{font-size:14.5px;color:#3E4C59}
+.kw-out .k small{display:block;font-size:12px;color:#7B8794}
+.kw-out .v{font-size:22px;font-weight:800;color:var(--kw-green);white-space:nowrap;font-variant-numeric:tabular-nums}
+.kw-out.kw-hero-out{background:var(--kw-green);border-radius:10px;padding:14px;border-bottom:0;margin-bottom:6px}
+.kw-out.kw-hero-out .k,.kw-out.kw-hero-out .k small{color:#EAE4D6}
+.kw-out.kw-hero-out .v{color:var(--kw-gold);font-size:28px}
+.kw-formula{font-size:12.5px;color:#616E7C;margin-top:10px}
+.kw-cta{margin-top:14px;border-left:4px solid var(--kw-gold);background:#FBF6E9;border-radius:8px;padding:12px 14px;font-size:14.5px}
+.kw-cta strong{color:var(--kw-green)}
+.kw-cta .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.kw-btn{display:inline-block;text-decoration:none;border-radius:8px;padding:8px 12px;font-size:14px;font-weight:700}
+.kw-btn.free{background:var(--kw-gold);color:var(--kw-char)!important}
+.kw-btn.paid{background:var(--kw-green);color:#fff!important}
+/* Scorecard */
+.kw-crit{padding:10px 0;border-bottom:1px solid var(--kw-line)}
+.kw-crit:last-child{border-bottom:0}
+.kw-crit-head{display:flex;justify-content:space-between;gap:8px;font-weight:600;font-size:14.5px}
+.kw-crit-head .w{color:#7B8794;font-weight:500;font-size:13px;white-space:nowrap}
+.kw-crit-help{font-size:12.5px;color:#616E7C;margin:1px 0 6px}
+.kw-scale{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.kw-scale input[type=range]{flex:1 1 140px;accent-color:var(--kw-green);min-width:120px}
+.kw-pts button{width:34px;height:34px;border-radius:8px;border:1px solid #CFC6B2;background:#fff;color:var(--kw-char);font-weight:700;cursor:pointer;font-family:inherit}
+.kw-pts button[aria-pressed="true"]{background:var(--kw-green);color:#fff;border-color:var(--kw-green)}
+.kw-score{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.kw-gauge{width:128px;height:128px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:0 0 auto;background:conic-gradient(var(--kw-gold) 0deg,var(--kw-gold) 0deg,#E6E0D2 0deg)}
+.kw-gauge div{width:100px;height:100px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.kw-gauge b{font-size:30px;color:var(--kw-green);line-height:1}
+.kw-gauge small{font-size:12px;color:#616E7C}
+.kw-verdict{display:inline-block;border-radius:999px;padding:8px 16px;font-weight:800;font-size:16px;letter-spacing:.02em}
+.kw-verdict.go,.kw-badge.good{background:#D8F0DF;color:#14532D;border:2px solid #2D6A4F}
+.kw-verdict.caution,.kw-badge.watch{background:#FBEBC8;color:#7A4E00;border:2px solid var(--kw-gold)}
+.kw-verdict.nogo,.kw-badge.bad{background:#F8D7D7;color:#7F1D1D;border:2px solid #C53030}
+.kw-badge{display:inline-block;border-radius:999px;padding:6px 14px;font-weight:800;font-size:15px}
+.kw-flags{margin:12px 0 0;padding-left:20px;font-size:14.5px}
+.kw-flags li{margin-bottom:5px}
+.kw-flags li.ok{color:#14532D}
+.kw-sub{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--kw-green);font-weight:700;margin:14px 0 4px}
+.kw-sub-btn{display:inline-block;background:var(--kw-gold);color:var(--kw-char)!important;text-decoration:none;font-weight:800;border-radius:8px;padding:9px 16px;font-size:15px;border:2px solid var(--kw-gold)}
+.kw-sub-btn:hover{background:#d9b45f}
+/* Footer strip */
+.kw-foot{margin:18px 20px 16px;background:var(--kw-green);color:#EAE4D6;border-radius:12px;padding:20px;border-top:4px solid var(--kw-gold)}
+.kw-foot h3{margin:0 0 6px;color:var(--kw-gold);font-size:15px;text-transform:uppercase;letter-spacing:.05em}
+.kw-foot a{color:#fff}
+.kw-foot-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.kw-foot ul{margin:4px 0 0;padding-left:18px}
+.kw-foot li{margin-bottom:3px;font-size:14px}
+.kw-foot .kw-disc{margin:14px 0 0;font-size:13.5px;color:#EAE4D6}
+.kw-foot .kw-copy{margin:4px 0 0;font-size:12.5px;color:#C9D3CC}
+@media (max-width:820px){.kw-grid{grid-template-columns:1fr}.kw-row2{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.kw-row2{grid-template-columns:1fr}.kw-out .v{font-size:19px}.kw-out.kw-hero-out .v{font-size:24px}.kw-panel{padding:14px 12px 4px}.kw-tabs{padding:12px 12px 0}.kw-foot{margin:14px 12px 12px;padding:16px}.kw-hero{padding:22px 16px 20px}}
+</style>
+</head>
+<body class="kw-page">
+<div class="kw-hub" id="kw-hub">
+  <header class="kw-hero">
+    <div class="kw-brand">KeoniWorld, Government Contracts Business Growth Specialist and Coach</div>
+    <h1>Interactive Contractor Calculator Hub</h1>
+    <p>Three free, real-time calculators for public-works and government contractors: price your prevailing-wage labor burden, score a bid Go / No-Go, and see the true margin on a single job before you commit.</p>
+    <span class="kw-exp">33+ years in government contracting</span>
+  </header>
+
+  <div class="kw-tabs" role="tablist" aria-label="Calculators">
+    <button class="kw-tab" role="tab" id="kw-tab-pw" aria-controls="kw-panel-pw" aria-selected="true" type="button">1 · Prevailing Wage Burden Estimator<small>True hourly cost, crew cost &amp; billable rate</small></button>
+    <button class="kw-tab" role="tab" id="kw-tab-go" aria-controls="kw-panel-go" aria-selected="false" type="button">2 · Bid Go / No-Go Scorecard<small>Weighted score out of 100 + verdict</small></button>
+    <button class="kw-tab" role="tab" id="kw-tab-mg" aria-controls="kw-panel-mg" aria-selected="false" type="button">3 · Single-Job Margin Reality Check<small>Gross profit, true net margin &amp; retainage</small></button>
+  </div>
+
+  <!-- ============ 1. PREVAILING WAGE BURDEN ============ -->
+  <section class="kw-panel" role="tabpanel" id="kw-panel-pw" aria-labelledby="kw-tab-pw">
+    <h2>Prevailing Wage Burden Estimator</h2>
+    <p class="kw-lead">See what a prevailing-wage worker really costs you per hour once fringe, payroll taxes, and insurance burden are added, then what to bill to hit your target markup.</p>
+    <div class="kw-grid">
+      <div class="kw-card">
+        <h3>Your inputs</h3>
+        <div class="kw-row2">
+          <div class="kw-field"><label for="pw-base">Base Hourly Rate</label><div class="kw-inwrap"><span>$</span><input type="number" id="pw-base" min="0" step="0.01" value="45.00"></div></div>
+          <div class="kw-field"><label for="pw-fringe">Fringe Benefit Rate</label><div class="kw-inwrap"><span>$</span><input type="number" id="pw-fringe" min="0" step="0.01" value="22.50"><span>/hr</span></div></div>
+        </div>
+        <div class="kw-row2">
+          <div class="kw-field"><label for="pw-tax">Employer Payroll Taxes (FICA/FUTA/SUTA)</label><div class="kw-inwrap"><input type="number" id="pw-tax" min="0" step="0.1" value="10.5"><span>%</span></div></div>
+          <div class="kw-field"><label for="pw-ins">Workers' Comp &amp; GL Burden</label><div class="kw-inwrap"><input type="number" id="pw-ins" min="0" step="0.1" value="12"><span>%</span></div></div>
+        </div>
+        <div class="kw-row2">
+          <div class="kw-field"><label for="pw-crew">Crew Size</label><div class="kw-inwrap"><input type="number" id="pw-crew" min="0" step="1" value="4"><span>workers</span></div></div>
+          <div class="kw-field"><label for="pw-hours">Project Hours</label><div class="kw-inwrap"><input type="number" id="pw-hours" min="0" step="1" value="320"><span>hrs</span></div><div class="kw-hint">Total hours for the project (e.g., 8 weeks × 40 hrs).</div></div>
+        </div>
+        <div class="kw-field"><label for="pw-markup">Target Overhead &amp; Profit Markup</label><div class="kw-inwrap"><input type="number" id="pw-markup" min="0" step="0.5" value="20"><span>%</span></div></div>
+        <button class="kw-reset" type="button" data-reset="pw">Reset to example values</button>
+      </div>
+      <div class="kw-card">
+        <h3>Live results</h3>
+        <div class="kw-out kw-hero-out"><div class="k">True Burdened Hourly Cost per Worker<small>Base + fringe + payroll taxes + WC/GL burden</small></div><div class="v" id="pw-burdened">—</div></div>
+        <div class="kw-out"><div class="k">Total Crew Labor Cost<small>Burdened cost × crew × project hours</small></div><div class="v" id="pw-crewcost">—</div></div>
+        <div class="kw-out"><div class="k">Recommended Billable Hourly Rate<small>Burdened cost + target markup</small></div><div class="v" id="pw-billable">—</div></div>
+        <div class="kw-out"><div class="k">Total Bid Labor Price<small>Billable rate × crew × project hours</small></div><div class="v" id="pw-bidprice">—</div></div>
+        <div class="kw-out"><div class="k">Overhead &amp; Profit in Bid<small>Bid labor price − crew labor cost</small></div><div class="v" id="pw-profit">—</div></div>
+        <p class="kw-formula">Formula: Burdened = Base + Fringe + Base × (Payroll Tax % + WC/GL %) ÷ 100. Payroll taxes and workers' comp are applied to the taxable base wage. Always confirm rates against the wage determination in your solicitation.</p>
+        <div class="kw-cta"><strong>Next step:</strong> Check your burden against the one-page checklist, then run every classification in the full workbook.
+          <div class="btns"><a class="kw-btn free" href="https://keoniverse58.gumroad.com/l/ngawwj" target="_blank" rel="noopener">Free: Prevailing Wage Burden Quick-Check</a><a class="kw-btn paid" href="https://keoniverse58.gumroad.com/l/pbltz" target="_blank" rel="noopener">Prevailing Wage Rate Engine &amp; Fringe Annualization Calculator</a></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 2. BID GO / NO-GO ============ -->
+  <section class="kw-panel" role="tabpanel" id="kw-panel-go" aria-labelledby="kw-tab-go" hidden>
+    <h2>Bid Go / No-Go Scorecard Calculator</h2>
+    <p class="kw-lead">Rate each criterion from 1 (weak / high risk) to 5 (strong / low risk). Your weighted score and verdict update instantly.</p>
+    <div class="kw-grid">
+      <div class="kw-card">
+        <h3>Score the opportunity (1–5)</h3>
+        <div id="go-criteria"></div>
+        <button class="kw-reset" type="button" data-reset="go">Reset to neutral (3)</button>
+      </div>
+      <div class="kw-card">
+        <h3>Live results</h3>
+        <div class="kw-score">
+          <div class="kw-gauge" id="go-gauge" aria-hidden="true"><div><b id="go-score">—</b><small>out of 100</small></div></div>
+          <div><div class="kw-verdict" id="go-verdict" role="status" aria-live="polite">—</div><div class="kw-hint" style="margin-top:8px">75+ GO · 55–74 CAUTION · below 55 NO-GO</div></div>
+        </div>
+        <div class="kw-sub">Top risk flags</div>
+        <ul class="kw-flags" id="go-flags"></ul>
+        <p class="kw-formula">Weighted Score = Σ (rating ÷ 5 × criterion weight). Weights total 100.</p>
+        <div class="kw-cta"><strong>Next step:</strong> Run the printable scorecard on your next solicitation, then build the estimate in the full bid workbook.
+          <div class="btns"><a class="kw-btn free" href="https://keoniverse58.gumroad.com/l/apmuf" target="_blank" rel="noopener">Free: Bid Go / No-Go Scorecard</a><a class="kw-btn paid" href="https://keoniverse58.gumroad.com/l/gzxit" target="_blank" rel="noopener">Construction Bid, Estimate &amp; Proposal Builder</a></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3. MARGIN REALITY CHECK ============ -->
+  <section class="kw-panel" role="tabpanel" id="kw-panel-mg" aria-labelledby="kw-tab-mg" hidden>
+    <h2>Single-Job Margin Reality Check Calculator</h2>
+    <p class="kw-lead">Find out what one job really earns after overhead, how much cash is locked in retainage, and how much cost overrun the job can absorb before it breaks even.</p>
+    <div class="kw-grid">
+      <div class="kw-card">
+        <h3>Your inputs</h3>
+        <div class="kw-field"><label for="mg-contract">Contract Value</label><div class="kw-inwrap"><span>$</span><input type="number" id="mg-contract" min="0" step="100" value="250000"></div></div>
+        <div class="kw-row2">
+          <div class="kw-field"><label for="mg-labor">Direct Labor</label><div class="kw-inwrap"><span>$</span><input type="number" id="mg-labor" min="0" step="100" value="78000"></div></div>
+          <div class="kw-field"><label for="mg-mat">Materials</label><div class="kw-inwrap"><span>$</span><input type="number" id="mg-mat" min="0" step="100" value="62000"></div></div>
+        </div>
+        <div class="kw-row2">
+          <div class="kw-field"><label for="mg-subs">Subcontractors</label><div class="kw-inwrap"><span>$</span><input type="number" id="mg-subs" min="0" step="100" value="45000"></div></div>
+          <div class="kw-field"><label for="mg-equip">Equipment &amp; Bonds</label><div class="kw-inwrap"><span>$</span><input type="number" id="mg-equip" min="0" step="100" value="14000"></div></div>
+        </div>
+        <div class="kw-row2">
+          <div class="kw-field"><label for="mg-oh">Indirect Overhead Allocation</label><div class="kw-inwrap"><input type="number" id="mg-oh" min="0" step="0.5" value="10"><span>% of contract</span></div></div>
+          <div class="kw-field"><label for="mg-ret">Retainage Held</label><div class="kw-inwrap"><input type="number" id="mg-ret" min="0" step="0.5" value="5"><span>%</span></div></div>
+        </div>
+        <div class="kw-field"><label for="mg-cycle">Payment Cycle</label><div class="kw-inwrap"><input type="number" id="mg-cycle" min="0" step="1" value="45"><span>days</span></div></div>
+        <button class="kw-reset" type="button" data-reset="mg">Reset to example values</button>
+      </div>
+      <div class="kw-card">
+        <h3>Live results</h3>
+        <div style="margin-bottom:8px"><span class="kw-badge" id="mg-badge" role="status" aria-live="polite">—</span></div>
+        <div class="kw-out"><div class="k">Gross Profit<small>Contract − direct costs (labor, materials, subs, equipment &amp; bonds)</small></div><div class="v" id="mg-gross">—</div></div>
+        <div class="kw-out kw-hero-out" style="margin-top:8px"><div class="k">True Net Margin<small>After indirect overhead allocation</small></div><div class="v" id="mg-net">—</div></div>
+        <div class="kw-out"><div class="k">Cash Tied Up in Retainage<small>Contract × retainage %</small></div><div class="v" id="mg-retain">—</div></div>
+        <div class="kw-out"><div class="k">Break-Even Cost Overrun Buffer<small>How far direct costs can rise before net margin hits $0</small></div><div class="v" id="mg-buffer">—</div></div>
+        <p class="kw-formula" id="mg-note"></p>
+        <div class="kw-cta"><strong>Next step:</strong> Run the one-page reality check on this job, then track every job's cost and cash flow in the full tracker.
+          <div class="btns"><a class="kw-btn free" href="https://keoniverse58.gumroad.com/l/ldrgbc" target="_blank" rel="noopener">Free: Single-Job Margin Reality Check</a><a class="kw-btn paid" href="https://keoniverse58.gumroad.com/l/msexvx" target="_blank" rel="noopener">Construction Job Cost, Budget &amp; Cash-Flow Tracker</a></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER STRIP ============ -->
+  <footer class="kw-foot">
+    <div class="kw-foot-grid">
+      <div>
+        <h3>Start free</h3>
+        <ul>
+          <li><a href="https://keoniverse58.gumroad.com/l/ntvbrh" target="_blank" rel="noopener">Free Proposal Compliance Checklist</a> (start here)</li>
+          <li><a href="https://keoniverse58.gumroad.com/l/ngawwj" target="_blank" rel="noopener">Prevailing Wage Burden Quick-Check</a></li>
+          <li><a href="https://keoniverse58.gumroad.com/l/jqsbvj" target="_blank" rel="noopener">Certified Payroll Friday Pre-Submit Checklist</a></li>
+          <li><a href="https://keoniverse58.gumroad.com/l/apmuf" target="_blank" rel="noopener">Bid Go / No-Go Scorecard</a></li>
+          <li><a href="https://keoniverse58.gumroad.com/l/ldrgbc" target="_blank" rel="noopener">Single-Job Margin Reality Check</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Full templates — all five stores</h3>
+        <ul>
+          <li>Gumroad: <a href="https://keoniverse58.gumroad.com" target="_blank" rel="noopener">keoniverse58.gumroad.com</a></li>
+          <li>Etsy: <a href="https://etsy.com/shop/KeoniWorld" target="_blank" rel="noopener">etsy.com/shop/KeoniWorld</a></li>
+          <li>Payhip: <a href="https://payhip.com/keoniworld" target="_blank" rel="noopener">payhip.com/keoniworld</a></li>
+          <li>Also available on Whop and Classful</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Subscribe &amp; connect</h3>
+        <ul>
+          <li>Substack bid &amp; compliance briefings: <a href="https://keoniworld.substack.com" target="_blank" rel="noopener">keoniworld.substack.com</a></li>
+          <li style="margin-top:8px"><a class="kw-sub-btn" href="https://keoniworld.substack.com/subscribe" target="_blank" rel="noopener">Subscribe on Substack</a></li>
+          <li>Website: <a href="https://www.keoniworld.com" target="_blank" rel="noopener">www.keoniworld.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="kw-disc">*Partnering with CPAs and legal counsel.</p>
+    <p class="kw-copy">© KeoniWorld, Government Contracts Business Growth Specialist and Coach · Estimates are planning aids only; confirm wage determinations, tax rates, and contract terms for each project.</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var hub = document.getElementById("kw-hub");
+  var $ = function(id){ return document.getElementById(id); };
+  var num = function(id){ var v = parseFloat($(id).value); return isFinite(v) && v > 0 ? v : 0; };
+  var usd = function(n, d){ if(!isFinite(n)) n = 0; return n.toLocaleString("en-US",{style:"currency",currency:"USD",minimumFractionDigits:d,maximumFractionDigits:d}); };
+  var pct = function(n){ if(!isFinite(n)) n = 0; return n.toFixed(1) + "%"; };
+
+  /* Tabs */
+  var tabs = Array.prototype.slice.call(hub.querySelectorAll(".kw-tab"));
+  function selectTab(tab){
+    tabs.forEach(function(t){
+      var on = t === tab;
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      $(t.getAttribute("aria-controls")).hidden = !on;
+    });
+  }
+  tabs.forEach(function(t, i){
+    t.addEventListener("click", function(){ selectTab(t); });
+    t.addEventListener("keydown", function(e){
+      if(e.key === "ArrowRight" || e.key === "ArrowLeft"){
+        var n = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
+        selectTab(n); n.focus(); e.preventDefault();
+      }
+    });
+  });
+
+  /* 1. Prevailing Wage Burden */
+  function calcPW(){
+    var base = num("pw-base"), fringe = num("pw-fringe"), tax = num("pw-tax"), ins = num("pw-ins");
+    var crew = num("pw-crew"), hours = num("pw-hours"), markup = num("pw-markup");
+    var burdened = base + fringe + base * (tax + ins) / 100;
+    var crewCost = burdened * crew * hours;
+    var billable = burdened * (1 + markup / 100);
+    var bid = billable * crew * hours;
+    $("pw-burdened").textContent = usd(burdened, 2) + "/hr";
+    $("pw-crewcost").textContent = usd(crewCost, 2);
+    $("pw-billable").textContent = usd(billable, 2) + "/hr";
+    $("pw-bidprice").textContent = usd(bid, 2);
+    $("pw-profit").textContent = usd(bid - crewCost, 2);
+  }
+
+  /* 2. Bid Go / No-Go */
+  var CRITERIA = [
+    {k:"agency", name:"Agency Relationship & Portal Readiness", w:10, help:"Registered on the agency's portal, past performance or working relationship, pre-bid meeting attended."},
+    {k:"scope", name:"Scope / Trade Fit", w:15, help:"Scope matches your license, trade, and crews; specs and alternates are understood."},
+    {k:"bond", name:"Bonding & Insurance Capacity", w:15, help:"Bid bond, performance/payment bonds, and required insurance limits are available now."},
+    {k:"pw", name:"Prevailing-Wage & Certified Payroll Readiness", w:15, help:"DIR registration, wage determination pricing, fringe handling, and certified payroll system ready."},
+    {k:"cash", name:"Cash-Flow & Retainage Runway", w:15, help:"Working capital to carry payroll, materials, and retainage through the payment cycle."},
+    {k:"subs", name:"Subcontractor / Material Availability", w:10, help:"Reliable sub quotes and material lead times that meet the schedule."},
+    {k:"comp", name:"Competition Level", w:10, help:"5 = few or weak competitors; 1 = crowded field with aggressive low bidders."},
+    {k:"margin", name:"Target Margin Potential", w:10, help:"Room in the likely award price to hit your target margin after risk."}
+  ];
+  var goState = {};
+  function buildGo(){
+    var box = $("go-criteria");
+    CRITERIA.forEach(function(c){
+      goState[c.k] = 3;
+      var d = document.createElement("div"); d.className = "kw-crit";
+      var head = document.createElement("div"); head.className = "kw-crit-head";
+      var nm = document.createElement("span"); nm.textContent = c.name;
+      var wt = document.createElement("span"); wt.className = "w"; wt.textContent = "Weight " + c.w;
+      head.appendChild(nm); head.appendChild(wt);
+      var hp = document.createElement("div"); hp.className = "kw-crit-help"; hp.textContent = c.help;
+      var sc = document.createElement("div"); sc.className = "kw-scale";
+      var r = document.createElement("input"); r.type = "range"; r.min = "1"; r.max = "5"; r.step = "1"; r.value = "3";
+      r.id = "go-range-" + c.k; r.setAttribute("aria-label", c.name + " rating");
+      r.addEventListener("input", function(){ goState[c.k] = parseInt(r.value, 10); syncGo(c.k); calcGo(); });
+      var pts = document.createElement("div"); pts.className = "kw-pts"; pts.setAttribute("role", "group"); pts.setAttribute("aria-label", c.name + " rating buttons");
+      for(var i = 1; i <= 5; i++){
+        (function(val){
+          var b = document.createElement("button"); b.type = "button"; b.textContent = String(val);
+          b.id = "go-btn-" + c.k + "-" + val; b.setAttribute("aria-pressed", val === 3 ? "true" : "false");
+          b.addEventListener("click", function(){ goState[c.k] = val; syncGo(c.k); calcGo(); });
+          pts.appendChild(b);
+        })(i);
+      }
+      sc.appendChild(r); sc.appendChild(pts);
+      d.appendChild(head); d.appendChild(hp); d.appendChild(sc);
+      box.appendChild(d);
+    });
+  }
+  function syncGo(k){
+    $("go-range-" + k).value = String(goState[k]);
+    for(var i = 1; i <= 5; i++) $("go-btn-" + k + "-" + i).setAttribute("aria-pressed", i === goState[k] ? "true" : "false");
+  }
+  function calcGo(){
+    var score = 0;
+    CRITERIA.forEach(function(c){ score += (goState[c.k] / 5) * c.w; });
+    score = Math.round(score * 10) / 10;
+    $("go-score").textContent = (score % 1 === 0 ? score.toFixed(0) : score.toFixed(1));
+    var v = $("go-verdict"), cls, txt, color;
+    if(score >= 75){ cls = "go"; txt = "GO — Bid to Win"; color = "#2D6A4F"; }
+    else if(score >= 55){ cls = "caution"; txt = "CAUTION — Fix Gaps Before Bidding"; color = "#C8A24B"; }
+    else { cls = "nogo"; txt = "NO-GO — Protect Your Margin"; color = "#C53030"; }
+    v.className = "kw-verdict " + cls; v.textContent = txt;
+    var deg = Math.max(0, Math.min(100, score)) * 3.6;
+    $("go-gauge").style.background = "conic-gradient(" + color + " 0deg " + deg + "deg, #E6E0D2 " + deg + "deg 360deg)";
+    var flags = CRITERIA.filter(function(c){ return goState[c.k] <= 2; })
+      .sort(function(a, b){ return ((5 - goState[b.k]) * b.w) - ((5 - goState[a.k]) * a.w); });
+    var ul = $("go-flags"); ul.innerHTML = "";
+    if(!flags.length){
+      var weak = CRITERIA.slice().sort(function(a, b){ return goState[a.k] - goState[b.k] || b.w - a.w; })[0];
+      var li0 = document.createElement("li");
+      if(goState[weak.k] >= 4){ li0.className = "ok"; li0.textContent = "No risk flags — every criterion is rated 4 or 5."; }
+      else { li0.textContent = "No critical flags. Watch: " + weak.name + " (rated " + goState[weak.k] + ", weight " + weak.w + ")."; }
+      ul.appendChild(li0);
+    } else {
+      flags.forEach(function(c){
+        var li = document.createElement("li");
+        li.textContent = c.name + " — rated " + goState[c.k] + "/5 (weight " + c.w + ")";
+        ul.appendChild(li);
+      });
+    }
+  }
+
+  /* 3. Margin Reality Check */
+  function calcMG(){
+    var contract = num("mg-contract"), labor = num("mg-labor"), mat = num("mg-mat"), subs = num("mg-subs"), equip = num("mg-equip");
+    var oh = num("mg-oh"), ret = num("mg-ret"), cycle = num("mg-cycle");
+    var direct = labor + mat + subs + equip;
+    var gross = contract - direct;
+    var grossPct = contract > 0 ? gross / contract * 100 : 0;
+    var overhead = contract * oh / 100;
+    var net = gross - overhead;
+    var netPct = contract > 0 ? net / contract * 100 : 0;
+    var retain = contract * ret / 100;
+    var buffer = direct > 0 ? net / direct * 100 : 0;
+    $("mg-gross").textContent = usd(gross, 0) + " · " + pct(grossPct);
+    $("mg-net").textContent = usd(net, 0) + " · " + pct(netPct);
+    $("mg-retain").textContent = usd(retain, 0);
+    $("mg-buffer").textContent = (net > 0 ? pct(buffer) : "0.0%") + (net > 0 ? " (" + usd(net, 0) + ")" : "");
+    var b = $("mg-badge"), cls, txt;
+    if(netPct >= 10){ cls = "good"; txt = "HEALTHY — Net margin 10%+"; }
+    else if(netPct >= 5){ cls = "watch"; txt = "WATCH — Net margin 5–10%"; }
+    else if(netPct >= 0){ cls = "watch"; txt = "THIN — Net margin under 5%"; }
+    else { cls = "bad"; txt = "LOSS — Job loses money after overhead"; }
+    b.className = "kw-badge " + cls; b.textContent = txt;
+    var notes = [];
+    notes.push("Direct costs: " + usd(direct, 0) + ". Overhead allocated: " + usd(overhead, 0) + ".");
+    if(net <= 0) notes.push("No overrun buffer — the job is already at or below break-even.");
+    if(cycle > 45) notes.push("Payment cycle of " + cycle + " days: plan working capital to carry costs until the agency pays.");
+    else if(cycle > 0) notes.push("Payment cycle: " + cycle + " days.");
+    if(ret >= 5) notes.push("Retainage of " + pct(ret).replace(".0", "") + " stays tied up until the agency releases it.");
+    $("mg-note").textContent = notes.join(" ");
+  }
+
+  /* Wiring */
+  function recalcAll(){ calcPW(); calcGo(); calcMG(); }
+  hub.querySelectorAll("input[type=number]").forEach(function(inp){
+    inp.addEventListener("input", recalcAll);
+    inp.addEventListener("change", recalcAll);
+  });
+  var DEFAULTS = {};
+  hub.querySelectorAll("input[type=number]").forEach(function(inp){ DEFAULTS[inp.id] = inp.getAttribute("value"); });
+  hub.querySelectorAll("[data-reset]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var g = btn.getAttribute("data-reset");
+      if(g === "go"){ CRITERIA.forEach(function(c){ goState[c.k] = 3; syncGo(c.k); }); }
+      else {
+        hub.querySelectorAll("input[type=number]").forEach(function(inp){
+          if(inp.id.indexOf(g + "-") === 0) inp.value = DEFAULTS[inp.id];
+        });
+      }
+      recalcAll();
+    });
+  });
+  buildGo();
+  recalcAll();
+})();
+</script>
+</body>
+</html>
